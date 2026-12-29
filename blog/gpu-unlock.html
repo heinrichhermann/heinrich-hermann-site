@@ -25,16 +25,29 @@
 <main>
   <div class="page">
     <a class="back-link" href="index.html">← Zurück zum Blog</a>
-    <h1>„gpu-unlock“ auf RTX 3090</h1>
+    <h1>RTX 3090 „gpu-unlock“ im echten Homelab: +34 % bei Video, +7 % bei Bildern — und 0 % bei 500K-Token-LLM</h1>
     <p class="post-meta">28. Dez. 2026 · Homelab</p>
     <div class="post-body">
-      <p>Ein Linux-Kernelmodul, das NVIDIAs 50%-Drossel auf Tensor-Cores entfernt.</p>
-      <p>Video (MiniMax-H3, 5 s): Renderzeit von 110,4 auf 82,4 Sekunden (−25 % Zeit, +34 % Speedup). Bilder (Qwen-Image-2.1 Turbo): nur +7 % Speedup. LLM (Muse Glimmer 1.5, INT4 bis 506K Tokens): 0–2 % Unterschied.</p>
+      <p>Zagitta/gpu-unlock liegt ja schon eine ganze Weile auf GitHub – ein kleines Linux-Kernelmodul, das NVIDIAs künstliche 50-%-Drossel auf den Tensor-Cores (BF16/FP16/TF32) direkt beim Booten rausnimmt. Ganz ohne VBIOS-Flash oder gepatchte Treiber.</p>
+      <p>Ich wollte jetzt endlich mal wissen, was davon im eigenen Homelab wirklich ankommt, und habe es auf meinen beiden Linux-Servern (insgesamt drei RTX 3090) sauber vorher/nachher durchgemessen – gleicher Kernel, gleicher Treiber, identische Seeds.</p>
+      <p>In den synthetischen Benchmarks ist der Effekt erstmal beeindruckend: Bei 420 W springt BF16 von 78 auf 130 TFLOPS (+66 %), TF32 legt sogar um 74 % zu. Mit auf 300 W begrenztem Power-Limit geht es von 69 auf 103 TFLOPS (+50 %) – und wenn das Limit auf 480 W geöffnet wird, stehen plötzlich 137 TFLOPS auf der Uhr. Eine echte Verdopplung (+99 %).</p>
+      <p>Im Alltag sieht die Welt dann aber ganz anders aus. Je nachdem, was gerade läuft, merkt man extrem viel – oder schlicht gar nichts:</p>
+      <p><strong>Video (MiniMax-H3, 5 s @ 24 fps + Audio):</strong> Der eigentliche Gewinner. Bei konstant 480 W drückt der reine Unlock die Renderzeit von 110,4 auf 82,4 Sekunden (+34 % Speedup bzw. -25 % Zeit). Verglichen mit meinem alten 300-W-Setup (127,5 s) spare ich pro 5-Sekunden-Clip ganze 45 Sekunden (-35 % Zeit).</p>
+      <p><strong>Bilder (Qwen-Image-2.1 Turbo INT8):</strong> Eher unspektakulär. Der reine Unlock bei 480 W holt gerade mal 0,26 Sekunden raus (3,84 s → 3,58 s, also +7 % bzw. -7 % Zeit). Zusammen mit dem Sprung von 300 auf 480 W sind es am Ende -19 % Zeit (4,41 s → 3,58 s).</p>
+      <p><strong>Vision (Muse mmproj):</strong> Ein kleines Plus von 4 % (5,95 s → 5,74 s).</p>
+      <p><strong>LLM (Muse Glimmer 1.5, INT4 bis 506K Tokens):</strong> Praktisch nichts (0–2 %). Bei einer halben Million Tokens Cold Prefill waren es vorher wie nachher 538 Sekunden.</p>
+      <p><strong>Audio (Parakeet STT &amp; Qwen3-TTS, 0.6B):</strong> Messbar tut sich gar nichts (0–1 %).</p>
+      <p>Moderne INT4/INT8-LLMs laufen ohnehin über Integer-Kernels und umschiffen NVIDIAs BF16-Bremse komplett, und kleine 0.6B-Audio-Modelle hängen eher an der Speicherbandbreite. Sobald aber echte BF16-Attention dominiert – wie bei 3D-Video-Diffusion, unquantisierten Bildmodellen oder LoRA-Training –, schlägt der Unlock voll durch.</p>
+      <p>Ein Punkt noch aus der Praxis: Wer seine 3090 aus Effizienzgründen auf 300 W gedrosselt hat, rennt mit dem Unlock sofort ins Power-Limit (103 statt 137 TFLOPS) und lässt gut die Hälfte der Mehrleistung liegen.</p>
     </div>
     <figure class="chart">
+      <figcaption>TFLOPS, BF16 (420 W)</figcaption>
+      <div class="bar-row"><span class="bar-label">Ohne</span><div class="bar-track"><div class="bar" style="width:57%"></div></div><span class="bar-value">78</span></div>
+      <div class="bar-row"><span class="bar-label">Mit „gpu-unlock“</span><div class="bar-track"><div class="bar bar-green" style="width:95%"></div></div><span class="bar-value">130</span></div>
       <figcaption>Renderzeit (Video, MiniMax-H3, 5 s) — Sekunden, weniger ist besser</figcaption>
-      <div class="bar-row"><span class="bar-label">Ohne</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span class="bar-value">110,4 s</span></div>
-      <div class="bar-row"><span class="bar-label">Mit „gpu-unlock“</span><div class="bar-track"><div class="bar bar-green" style="width:75%"></div></div><span class="bar-value">82,4 s</span></div>
+      <div class="bar-row"><span class="bar-label">300 W, ohne</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span class="bar-value">127,5 s</span></div>
+      <div class="bar-row"><span class="bar-label">480 W, ohne</span><div class="bar-track"><div class="bar" style="width:87%"></div></div><span class="bar-value">110,4 s</span></div>
+      <div class="bar-row"><span class="bar-label">480 W, mit</span><div class="bar-track"><div class="bar bar-green" style="width:65%"></div></div><span class="bar-value">82,4 s</span></div>
       <p class="chart-note">Speedup: Video +34 %, Bilder +7 %, LLM 0–2 %.</p>
     </figure>
   </div>

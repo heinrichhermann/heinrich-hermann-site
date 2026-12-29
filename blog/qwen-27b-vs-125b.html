@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qwen3.8-27B (vLLM) vs. Qwen3.8-125B (Strata) — Heinrich Hermann</title>
+<title>125B-MoE vs. 27B-Dense auf zwei RTX 3090 — Heinrich Hermann</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fragment+Mono&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,18 +25,32 @@
 <main>
   <div class="page">
     <a class="back-link" href="index.html">← Zurück zum Blog</a>
-    <h1>Qwen3.8-27B (vLLM) vs. Qwen3.8-125B (Strata)</h1>
-    <p class="post-meta">Vorher · Homelab</p>
+    <h1>125B-MoE vs. 27B-Dense auf zwei RTX 3090 — lohnt sich das größere Modell?</h1>
+    <p class="post-meta">1 Monat alt · Homelab</p>
     <div class="post-body">
-      <p>125B-MoE lag auf drei Tests knapp vorn. Bei paralleler Last war vLLM deutlich schneller.</p>
-      <p>Unterschied (125B minus 27B): BigCodeBench-Hard +4,8, LiveCodeBench +8,4, MMLU-Pro +3,6. Geschwindigkeit bei paralleler Last: vLLM 584 tok/s bei 8 Streams vs. Strata 259 tok/s.</p>
+      <p>Mein Homelab-Setup: 2× RTX 3090 (48 GB VRAM), Ryzen 9 9950X, 96 GB RAM. Das Dense-Modell Qwen3.8-27B (4-bit AWQ) läuft auf vLLM 0.32, das große Qwen3.8-Flash-Next (125B MoE, Unsloth UD-IQ4_XS) auf Strata 0.2.6 — Strata verteilt die Experten über VRAM + RAM, sodass das Modell überhaupt auf die 48 GB passt.</p>
+      <p>Nach sauberem Benchmark (10 Samples/Aufgabe, 95%-CIs, Code in Docker) liegt das MoE auf den drei trennscharfen Tests überall vorn, aber nur knapp: BigCodeBench-Hard +4,8, LiveCodeBench +8,4, MMLU-Pro +3,6 — und bei den zwei Code-Tests liegen diese Abstände im Bereich der Messunsicherheit — konsistente Tendenz statt sauberem Sieg; MMLU (tausend Fragen) ist der festeste. Ein Vorbehalt, den ich offen lasse: kein reiner Modellvergleich — Dense läuft AWQ auf vLLM, das MoE GGUF auf Strata, ein Teil des Abstands ist Engine + Quant, nicht die Gewichte. Auf den gesättigten Standard-Sets Gleichstand. Kein Erdrutsch.</p>
+      <p>Ein Punkt, der meine Zahlen stärker bewegt hat als die Modelle selbst: Reasoning-Modelle misst man leicht falsch, und zwei Fallen treffen die Scores direkt. Mit Thinking aus und Greedy-Decoding (wovon die Doku abrät) sah mein erster Lauf wie glatter Gleichstand aus — irreführend. Und ein zu niedriges Token-Budget schneidet die Reasoning-Kette ab, bevor die Antwort kommt; der Harness wertet das als Fehlschlag. Allein das hatte bei LiveCodeBench einen 25-Punkte-Vorsprung des MoE vorgetäuscht, bis ich in die Rohdaten schaute — mit ordentlichem Budget sind es real ~8 Punkte (bzw. ~6, wenn man die Abschnitte auf beiden Seiten rausrechnet). Dasselbe trifft Agent-Coding (OpenCode, Qwen-Coder-CLI): zu knappes `max_tokens` = abgeschnittene Edits.</p>
+      <p>Praktisch wichtiger als die Scores ist der Durchsatz. Gemessen unter Dauerlast (1024 Tokens/Antwort), Strata frisch auf 0.2.9, aggregierte tok/s:</p>
+      <ul>
+        <li>1 Stream: Strata 129 vs vLLM 118 (praktisch gleichauf)</li>
+        <li>4 parallel: 205 vs 394</li>
+        <li>8 parallel: 259 vs 584</li>
+      </ul>
+      <p>Single-stream nehmen sich beide wenig. Bei Parallellast dreht vLLM aber davon: Continuous Batching skaliert ~4,9× (584 bei 8 Streams), Strata nur ~2× (259) — im Aggregat gut das Doppelte. Strata skaliert immerhin (das alte „gar nicht“ von Engine 0.1.47 ist überholt), aber nicht so steil. Thinking an kostet bei beiden ~15-25 % Durchsatz. Für geteilte Endpunkte also weiter vLLM.</p>
+      <p>Festgelegt hab ich mich noch nicht: Für mehrere parallele Dienste spricht vLLM/27B, für Solo-Arbeit und das größte Modell, das überhaupt auf 48 GB passt, Strata/125B. Qualitativ liegt das MoE knapp vorn, beim Durchsatz unter Last klar vLLM.</p>
+      <p>#localllm #qwen #vllm #strata</p>
     </div>
     <figure class="chart">
       <figcaption>Unterschied 125B gegenüber 27B (Prozentpunkte)</figcaption>
       <div class="bar-row"><span class="bar-label">BigCodeBench-Hard</span><div class="bar-track"><div class="bar bar-green" style="width:57%"></div></div><span class="bar-value">+4,8</span></div>
       <div class="bar-row"><span class="bar-label">LiveCodeBench</span><div class="bar-track"><div class="bar bar-green" style="width:100%"></div></div><span class="bar-value">+8,4</span></div>
       <div class="bar-row"><span class="bar-label">MMLU-Pro</span><div class="bar-track"><div class="bar bar-green" style="width:43%"></div></div><span class="bar-value">+3,6</span></div>
-      <p class="chart-note">Durchsatz: vLLM 584 tok/s (8 Streams) vs. Strata 259 tok/s.</p>
+      <figcaption style="margin-top:24px">Durchsatz (tok/s, aggregiert)</figcaption>
+      <div class="bar-row"><span class="bar-label">Strata, 1 Stream</span><div class="bar-track"><div class="bar" style="width:22%"></div></div><span class="bar-value">129</span></div>
+      <div class="bar-row"><span class="bar-label">vLLM, 1 Stream</span><div class="bar-track"><div class="bar bar-green" style="width:20%"></div></div><span class="bar-value">118</span></div>
+      <div class="bar-row"><span class="bar-label">Strata, 8 Streams</span><div class="bar-track"><div class="bar" style="width:44%"></div></div><span class="bar-value">259</span></div>
+      <div class="bar-row"><span class="bar-label">vLLM, 8 Streams</span><div class="bar-track"><div class="bar bar-green" style="width:100%"></div></div><span class="bar-value">584</span></div>
     </figure>
   </div>
 </main>

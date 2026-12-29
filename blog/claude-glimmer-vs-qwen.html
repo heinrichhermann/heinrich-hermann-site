@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muse Glimmer 1.5 (30B) vs. Qwen3.8-125B (MoE) — Heinrich Hermann</title>
+<title>Reicht ein 30B-Modell auf zwei RTX 3090 gegen ein 125B-MoE? — Heinrich Hermann</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fragment+Mono&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,12 +25,17 @@
 <main>
   <div class="page">
     <a class="back-link" href="index.html">← Zurück zum Blog</a>
-    <h1>Muse Glimmer 1.5 (30B) vs. Qwen3.8-125B (MoE)</h1>
+    <h1>Reicht ein 30B-Modell auf zwei RTX 3090 inzwischen gegen ein 125B-MoE — inklusive 1 Mio. Context im VRAM?</h1>
     <p class="post-meta">28. Dez. 2026 · Homelab</p>
     <div class="post-body">
-      <p>30B-Dense-Modell auf zwei RTX 3090 (48 GB VRAM).</p>
-      <p>Code: BigCodeBench-Hard 32,3 % vs. 33,2 %, LiveCodeBench 84,3 % vs. 82,0 %. Breitenwissen (MMLU-Pro): 83,3 % vs. 87,1 %.</p>
-      <p>1 Mio. Context passte komplett in den VRAM, ohne RAM-Offload.</p>
+      <p>Nach meinem letzten Vergleich (Qwen3.8-27B auf vLLM vs. Qwen3.8-125B auf Strata) habe ich über Weihnachten noch Meta's Muse Glimmer 1.5 (30B Dense) auf denselben zwei RTX 3090 (48 GB VRAM) durch meine Docker-Benchmarks geschickt — wieder 10 Samples/Aufgabe, Thinking an.</p>
+      <p>Die kurze Antwort aus den Scores: Beim Code holt das 30B-Modell das viermal größere 125B-MoE ein (BigCodeBench-Hard 32,3 % vs. 33,2 %) und zieht bei LiveCodeBench sogar vorbei (84,3 % vs. 82,0 %). Beim Breitenwissen (MMLU-Pro) klappt das dagegen nicht: 83,3 % — exakt auf 27B-Niveau, knapp 4 Punkte hinter dem 125B-MoE (87,1 %). 95 Milliarden Parameter Weltwissen trainiert man eben nicht einfach weg.</p>
+      <p>Interessanter als die reinen Prozente waren aber vier Dinge, die erst im eigenen Betrieb auffallen:</p>
+      <p><strong>1 Mio. Context komplett in 48 GB VRAM:</strong> Durch die Hybrid-Architektur (39 Sliding-Window-Layer, nur 13 Global-Layer mit 2 KV-Heads) passt Muse samt 1.048.576 Tokens q8_0-KV-Cache und Vision/Video vollständig in die zwei 3090er — ganz ohne RAM-Offload.</p>
+      <p><strong>Format + Kernel schlagen neue Hardware:</strong> Mit einem normalen Q4_K_M-GGUF und Standard-llama.cpp lief Muse bei 89 tok/s am VRAM-Limit. Mit dem originalen Meta-INT4-Layout + glimmer-turbo-Kernels (DFlash-2) waren es auf denselben Karten plötzlich über 200 tok/s und ~6 GB weniger VRAM — trotz 8-bit statt 4-bit KV-Cache.</p>
+      <p><strong>Ein einzelner tok/s-Wert täuscht:</strong> Auf Fließtext wirkt Muse mit ~125 tok/s unspektakulär (gleichauf mit vLLM 118 / Strata 129). Auf Code und JSON greift DFlash-2 deutlich stärker — da stehen im Einzel-Stream 180–290 tok/s an. Bei 8 parallelen Streams zieht vLLM durch Continuous Batching aber klar weg (584 tok/s gesamt, ~73/Stream, gegenüber 319 tok/s gesamt, ~40/Stream bei Muse).</p>
+      <p><strong>Realität jenseits der Benchmarks:</strong> Selbst mit max_tokens=65536 statt 16K liefen auf xhigh noch 64 von 800 LCB-Samples (einzelne sehr harte AtCoder-Aufgaben, bis ~17 Min./Sample) ins Limit, während einfache MMLU-Fragen in unter 2 Sekunden (Median ~10 s) durch waren. Und glimmer-turbo war offiziell nur für eine 3090 getestet — erst mit zwei frischen Upstream-DFlash-Fixes und deaktiviertem Cross-GPU-Graph-Caching lief es über 41 Stunden stabil auf beiden Karten.</p>
+      <p>Auf meinem Server bleibt jetzt erst mal Muse Glimmer 1.5 drauf — für Coding-Agents, echte 1M-Context-Sessions im VRAM und 1–3 Nutzer passt das Gesamtpaket im Alltag im Zusammenspiel mit Hermes Agent einfach am besten.</p>
     </div>
     <figure class="chart">
       <figcaption>Benchmarks in % — Muse Glimmer 1.5 (dunkel) vs. Qwen3.8-125B (hellgrün)</figcaption>
