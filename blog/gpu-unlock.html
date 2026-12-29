@@ -15,8 +15,7 @@
     <a class="logo" href="../index.html">Heinrich Hermann</a>
     <nav aria-label="Hauptnavigation">
       <a href="index.html">Blog</a>
-      <a href="../index.html#ki">KI &amp; Homelab</a>
-      <a href="../index.html#ueber">Über mich</a>
+      <a href="../ueber-mich/index.html">Über mich</a>
       <a href="../index.html#karriere">Karriere</a>
       <a href="../index.html#kontakt">Kontakt</a>
       <a class="btn" href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -31,8 +30,13 @@
     <div class="post-body">
       <p>Ein Linux-Kernelmodul, das NVIDIAs 50%-Drossel auf Tensor-Cores entfernt.</p>
       <p>Video (MiniMax-H3, 5 s): Renderzeit von 110,4 auf 82,4 Sekunden (−25 % Zeit, +34 % Speedup). Bilder (Qwen-Image-2.1 Turbo): nur +7 % Speedup. LLM (Muse Glimmer 1.5, INT4 bis 506K Tokens): 0–2 % Unterschied.</p>
-      <p>Der vollständige Beitrag mit Methodik steht auf <a href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
+    <figure class="chart">
+      <figcaption>Renderzeit (Video, MiniMax-H3, 5 s) — Sekunden, weniger ist besser</figcaption>
+      <div class="bar-row"><span class="bar-label">Ohne</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span class="bar-value">110,4 s</span></div>
+      <div class="bar-row"><span class="bar-label">Mit „gpu-unlock“</span><div class="bar-track"><div class="bar bar-green" style="width:75%"></div></div><span class="bar-value">82,4 s</span></div>
+      <p class="chart-note">Speedup: Video +34 %, Bilder +7 %, LLM 0–2 %.</p>
+    </figure>
   </div>
 </main>
 <footer>

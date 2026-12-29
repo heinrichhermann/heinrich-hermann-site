@@ -15,8 +15,7 @@
     <a class="logo" href="../index.html">Heinrich Hermann</a>
     <nav aria-label="Hauptnavigation">
       <a href="index.html">Blog</a>
-      <a href="../index.html#ki">KI &amp; Homelab</a>
-      <a href="../index.html#ueber">Über mich</a>
+      <a href="../ueber-mich/index.html">Über mich</a>
       <a href="../index.html#karriere">Karriere</a>
       <a href="../index.html#kontakt">Kontakt</a>
       <a class="btn" href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -30,9 +29,18 @@
     <p class="post-meta">28. Dez. 2026 · Homelab</p>
     <div class="post-body">
       <p>30B-Dense-Modell auf zwei RTX 3090 (48 GB VRAM).</p>
-      <p>Code: BigCodeBench-Hard 32,3 % vs. 33,2 %, LiveCodeBench 84,3 % vs. 82,0 %. Breitenwissen (MMLU-Pro): 83,3 % vs. 87,1 %. 1 Mio. Context passte komplett in den VRAM, ohne RAM-Offload.</p>
-      <p>Der vollständige Beitrag mit Methodik steht auf <a href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p>Code: BigCodeBench-Hard 32,3 % vs. 33,2 %, LiveCodeBench 84,3 % vs. 82,0 %. Breitenwissen (MMLU-Pro): 83,3 % vs. 87,1 %.</p>
+      <p>1 Mio. Context passte komplett in den VRAM, ohne RAM-Offload.</p>
     </div>
+    <figure class="chart">
+      <figcaption>Benchmarks in % — Muse Glimmer 1.5 (dunkel) vs. Qwen3.8-125B (hellgrün)</figcaption>
+      <div class="bar-row"><span class="bar-label">BigCodeBench-Hard</span><div class="bar-track"><div class="bar" style="width:32.3%"></div></div><span class="bar-value">32,3 %</span></div>
+      <div class="bar-row"><span class="bar-label">BigCodeBench-Hard</span><div class="bar-track"><div class="bar bar-green" style="width:33.2%"></div></div><span class="bar-value">33,2 %</span></div>
+      <div class="bar-row"><span class="bar-label">LiveCodeBench</span><div class="bar-track"><div class="bar" style="width:84.3%"></div></div><span class="bar-value">84,3 %</span></div>
+      <div class="bar-row"><span class="bar-label">LiveCodeBench</span><div class="bar-track"><div class="bar bar-green" style="width:82%"></div></div><span class="bar-value">82,0 %</span></div>
+      <div class="bar-row"><span class="bar-label">MMLU-Pro</span><div class="bar-track"><div class="bar" style="width:83.3%"></div></div><span class="bar-value">83,3 %</span></div>
+      <div class="bar-row"><span class="bar-label">MMLU-Pro</span><div class="bar-track"><div class="bar bar-green" style="width:87.1%"></div></div><span class="bar-value">87,1 %</span></div>
+    </figure>
   </div>
 </main>
 <footer>
