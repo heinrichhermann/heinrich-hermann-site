@@ -16,9 +16,9 @@
   <div class="header-inner">
     <a class="logo" href="#top">Heinrich Hermann</a>
     <nav aria-label="Hauptnavigation">
+      <a href="#ki">KI &amp; Homelab</a>
       <a href="#ueber">Über mich</a>
       <a href="#karriere">Karriere</a>
-      <a href="#ki">KI &amp; Homelab</a>
       <a href="#kontakt">Kontakt</a>
       <a class="btn" href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn ↗</a>
     </nav>
@@ -40,56 +40,12 @@
   </section>
 
   <section id="ki" class="section">
-    <div class="section-head">
-      <h2>KI &amp; Homelab</h2>
-      <a href="#ki">Alle Messungen →</a>
-    </div>
-    <div class="card-grid">
-      <article class="card">
-        <span class="num">01</span>
-        <div>
-          <p class="author"><span class="avatar">HH</span> Heinrich Hermann</p>
-          <h3>„gpu-unlock“ auf RTX 3090</h3>
-          <p class="meta">28. Dez. 2026 · Homelab</p>
-        </div>
-      </article>
-      <article class="card">
-        <span class="num">02</span>
-        <div>
-          <p class="author"><span class="avatar">HH</span> Heinrich Hermann</p>
-          <h3>Muse Glimmer 1.5 (30B) vs. Qwen3.8-125B (MoE)</h3>
-          <p class="meta">28. Dez. 2026 · Homelab</p>
-        </div>
-      </article>
-      <article class="card">
-        <span class="num">03</span>
-        <div>
-          <p class="author"><span class="avatar">HH</span> Heinrich Hermann</p>
-          <h3>Qwen3.8-27B (vLLM) vs. Qwen3.8-125B (Strata)</h3>
-          <p class="meta">Vorher · Homelab</p>
-        </div>
-      </article>
-    </div>
-    <div class="detail">
-      <p>Ich betreibe ein Homelab mit zwei Linux-Servern (insgesamt drei RTX 3090) und messe dort, wie gut lokale Modelle laufen. Die Zahlen stammen direkt aus meinen LinkedIn-Beiträgen vom 28.–29. Dezember 2026.</p>
-      <p>„gpu-unlock“ auf RTX 3090: Video (MiniMax-H3, 5 s): Renderzeit von 110,4 auf 82,4 Sekunden (−25 % Zeit, +34 % Speedup). Bilder (Qwen-Image-2.1 Turbo): nur +7 % Speedup. LLM (Muse Glimmer 1.5, INT4 bis 506K Tokens): 0–2 % Unterschied.</p>
-      <p>Muse Glimmer 1.5 (30B) vs. Qwen3.8-125B (MoE): Code: BigCodeBench-Hard 32,3 % vs. 33,2 %, LiveCodeBench 84,3 % vs. 82,0 %. Breitenwissen (MMLU-Pro): 83,3 % vs. 87,1 %.</p>
-      <p>Qwen3.8-27B (vLLM) vs. Qwen3.8-125B (Strata): 125B-MoE lag auf drei Tests knapp vorn. Bei paralleler Last war vLLM deutlich schneller (584 tok/s bei 8 Streams vs. 259 tok/s bei Strata).</p>
-    </div>
-  </section>
-
-  <section class="categories">
-    <div class="cat-grid">
-      <a class="cat" href="#karriere">
-        <p class="count">9 Stationen</p>
-        <h3>Karriere →</h3>
-        <p>Berufserfahrung bei Porsche und davor — mit Daten und Beschreibungen.</p>
-      </a>
-      <a class="cat" href="#ueber">
-        <p class="count">Über mich</p>
-        <h3>Über mich →</h3>
-        <p>Product Owner und IT-Projektleiter bei der Porsche AG, KI-Fokus und Homelab.</p>
-      </a>
+    <div class="section-head"><h2>KI &amp; Homelab</h2></div>
+    <p class="lead">Ich betreibe ein Homelab mit zwei Linux-Servern (insgesamt drei RTX 3090) und messe dort selbst, wie gut lokale Modelle laufen. Die Zahlen stammen direkt aus meinen LinkedIn-Beiträgen vom 28.–29. Dezember 2026.</p>
+    <div class="jobs">
+      <div class="job"><span class="when">28. Dez. 2026</span><div><h3>„gpu-unlock“ auf RTX 3090</h3><p>Ein Linux-Kernelmodul, das NVIDIAs 50%-Drossel auf Tensor-Cores entfernt. Video (MiniMax-H3, 5 s): Renderzeit von 110,4 auf 82,4 Sekunden (−25 % Zeit, +34 % Speedup). Bilder (Qwen-Image-2.1 Turbo): nur +7 % Speedup. LLM (Muse Glimmer 1.5, INT4 bis 506K Tokens): 0–2 % Unterschied.</p></div></div>
+      <div class="job"><span class="when">28. Dez. 2026</span><div><h3>Muse Glimmer 1.5 (30B) vs. Qwen3.8-125B (MoE)</h3><p>30B-Dense-Modell auf zwei RTX 3090 (48 GB VRAM). Code: BigCodeBench-Hard 32,3 % vs. 33,2 %, LiveCodeBench 84,3 % vs. 82,0 %. Breitenwissen (MMLU-Pro): 83,3 % vs. 87,1 %.</p></div></div>
+      <div class="job"><span class="when">Vorher</span><div><h3>Qwen3.8-27B (vLLM) vs. Qwen3.8-125B (Strata)</h3><p>125B-MoE lag auf drei Tests knapp vorn (BigCodeBench-Hard +4,8, LiveCodeBench +8,4, MMLU-Pro +3,6). Bei paralleler Last war vLLM deutlich schneller (584 tok/s bei 8 Streams vs. 259 tok/s bei Strata).</p></div></div>
     </div>
   </section>
 
@@ -129,6 +85,7 @@
       <a class="btn btn-outline" href="https://github.com/heinrichhermann/heinrich-hermann-site" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <p class="note">Private, nicht-kommerzielle Darstellung. Angaben Stand: Dezember 2026. Layout nach pm-michalik.de, nur in Pastellgrün, Inhalte eigene.</p>
+    <p id="impressum" class="note"><strong>Impressum:</strong> Heinrich Hermann, Stuttgart, Deutschland. Kontakt über LinkedIn.</p>
   </section>
 </main>
 
@@ -138,7 +95,7 @@
     <nav aria-label="Fußnavigation">
       <a href="https://www.linkedin.com/in/heinrich-hermann-ab331157" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/heinrichhermann/heinrich-hermann-site" target="_blank" rel="noopener">GitHub</a>
-      <a href="#kontakt">Impressum</a>
+      <a href="#impressum">Impressum</a>
     </nav>
   </div>
 </footer>
