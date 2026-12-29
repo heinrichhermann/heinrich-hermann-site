@@ -6,7 +6,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 a{color:inherit}
-.site-header{background:var(--pastel);border-bottom:1px solid var(--ink)}
+.site-header{background-color:var(--pastel);background-image:linear-gradient(rgba(27,26,23,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(27,26,23,.09) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid var(--ink)}
 .header-inner{max-width:1296px;margin:0 auto;padding:0 60px;height:73px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .logo{font-family:"DM Serif Display",Georgia,serif;font-size:26px;text-decoration:none;color:var(--ink);white-space:nowrap}
 nav{display:flex;align-items:center;gap:36px}
@@ -16,7 +16,7 @@ nav a:not(.btn):hover{text-decoration:underline}
 .btn:hover{background:#000}
 .btn-outline{background:transparent;color:var(--ink)}
 .btn-outline:hover{background:var(--pastel-soft)}
-.hero{background:var(--pastel);border-bottom:1px solid var(--ink);overflow:hidden}
+.hero{background-color:var(--pastel);background-image:linear-gradient(rgba(27,26,23,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(27,26,23,.09) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid var(--ink);overflow:hidden}
 .hero-inner{max-width:1296px;margin:0 auto;padding:110px 60px 0;display:grid;grid-template-columns:1fr 1fr;min-height:640px}
 .hero-text{padding-bottom:72px}
 .hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(48px,7.5vw,112px);line-height:.92;letter-spacing:-.02em;margin:0 0 32px;max-width:640px}
